@@ -1,62 +1,79 @@
-Calculator
+# Calculator
 
-A command-line calculator written in Python. You pick an operation, say how many numbers you want to use, enter them one by one, and it prints the result. Then it goes back to the menu until you choose Exit.
+A command-line calculator built with Python. It supports addition, subtraction, multiplication, and division. You choose an operation, enter the numbers, and the program shows the result. It keeps running until you choose Exit.
 
-How to run
+## Features
 
-You need Python 3 installed. From this folder, run:
+- Addition, subtraction, multiplication, and division.
+- Calculations using multiple numbers.
+- Input validation.
+- Handles division by zero.
+- Returns to the menu after each calculation.
 
+## Requirements
+
+- Python 3
+
+## How to Run
+
+Open the project folder in the terminal and run:
+
+bash
 py main.py
 
-(On Mac or Linux use python3 main.py.)
 
-Example
+On Mac or Linux:
+
+bash
+python3 main.py
+
+
+## Example
+
+text
 Select operation:
 1. Add
 2. Subtract
 3. Multiply
 4. Divide
 5. Exit
+
 Enter choice (1/2/3/4/5): 1
 How many numbers do you want to add? 3
 Enter number 1: 2
 Enter number 2: 3
 Enter number 3: 4
 Result: 9.0
+
 Select operation:
 1. Add
 2. Subtract
 3. Multiply
 4. Divide
 5. Exit
-Enter choice (1/2/3/4/5): 2
-How many numbers do you want to subtract? 3
-Enter number 1: 10
-Enter number 2: 3
-Enter number 3: 2
-Result: 5.0
-Select operation:
-1. Add
-2. Subtract
-3. Multiply
-4. Divide
-5. Exit
-Enter choice (1/2/3/4/5): 4
-How many numbers do you want to divide? 2
-Enter number 1: 10
-Enter number 2: 0
-Result: Error: Division by zero
-How it works
-Each operation (add, subtract, multiply, divide) is a function that takes a list of numbers and loops over it.
-subtract and divide start from the first number and apply the operation with each of the others in order.
-read_numbers keeps asking for the same number until the user types a valid one, using try / except ValueError.
-A while True loop shows the menu again after every calculation, and break ends the program when the user chooses 5.
-A wrong menu choice, a count that is not a whole number, or a count below 2 is rejected with a message, and the program goes back to the menu with continue.
-Dividing by zero returns an error message instead of crashing.
-What I learned
-How to store several values in a list, build it with append or a list comprehension, and loop over it with for.
-How slicing works: numbers[0] is the first item and numbers[1:] is everything after it.
-Why multiply starts its result at 1 and not 0.
-A return inside a loop leaves the whole function, which I used to stop divide at the first zero.
-Checking for bad input before asking more questions makes the program easier to use, so the wrong-choice check comes first.
-A break has to be indented inside its if. When mine was one level out, the program exited after the first choice every time.
+
+Enter choice (1/2/3/4/5): 5
+Thank you for using the calculator. Goodbye!
+
+
+## How It Works
+
+Each operation has its own function. The functions take a list of numbers and use loops to calculate the result.
+
+- add() adds all the numbers.
+- subtract() starts with the first number and subtracts the others.
+- multiply() multiplies all the numbers.
+- divide() divides the first number by the others and checks for division by zero.
+- read_numbers() asks the user to enter a number and checks if the input is valid.
+
+The program uses a while loop to keep showing the menu. It uses break to exit and continue to return to the menu when the input is invalid.
+
+## What I Learned
+
+- Using functions to organize code.
+- Working with lists and list comprehensions.
+- Using for loops to process multiple numbers.
+- Understanding list slicing, especially numbers[1:].
+- Why multiplication starts with `1` instead of `0`.
+- How `return`, `break`, and `continue` work.
+- Handling invalid input using `try` and `except`.
